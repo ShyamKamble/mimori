@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f0e5">
+  <title>Mimori — a little world of memories</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="home" aria-label="Mimori home"><span class="brand-mark">m</span><span>mimori<small>little moments, kept</small></span></a>
+      <button class="new-scrapbook" data-action="create"><span>＋</span> New scrapbook</button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <p class="nav-label">YOUR LITTLE WORLD</p>
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Home</button>
+        <button class="nav-item" data-page="calendar"><span class="nav-icon">▦</span>My calendar</button>
+        <button class="nav-item" data-page="scrapbooks"><span class="nav-icon">▤</span>My scrapbooks <span class="nav-count" id="scrapbook-count">0</span></button>
+        <p class="nav-label nav-label-spaced">COLLECT & REMEMBER</p>
+        <button class="nav-item" data-page="library"><span class="nav-icon">❋</span>Asset library</button>
+        <button class="nav-item" data-page="memories"><span class="nav-icon">♡</span>Memory lane</button>
+        <button class="nav-item" data-page="capsule"><span class="nav-icon">✉</span>Memory capsule</button>
+        <button class="nav-item" data-page="collections"><span class="nav-icon">▧</span>Collections</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-player">
+          <div class="record-icon">♫</div><div class="track-meta"><b id="mini-track">A little background music</b><span id="mini-status">Your own soundtrack</span></div>
+          <div class="player-controls"><button class="icon-button" id="previous-track" aria-label="Previous track" title="Previous track">‹</button><button class="icon-button mini-play" id="mini-play" aria-label="Play music">▶</button><button class="icon-button" id="next-track" aria-label="Next track" title="Next track">›</button></div>
+        </div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+        <div class="profile-chip"><span class="avatar">m</span><span><b>My little corner</b><small>Just for you</small></span><span class="profile-sparkle">✧</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="breadcrumbs"><span>My little world</span><span class="crumb-dot">·</span><b id="page-crumb">Home</b></div>
+        <div class="top-actions"><button class="today-chip" id="today-chip">☼ <span></span></button><button class="top-avatar" title="Settings" data-page="settings">m</button></div>
+      </header>
+      <section class="page-content" id="page-content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <dialog class="app-dialog" id="app-dialog"><div id="dialog-content"></div></dialog>
+  <audio id="audio-player" preload="none"></audio>
+  <input type="file" id="upload-input" accept="image/*" multiple hidden>
+  <script src="asset-manifest.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
